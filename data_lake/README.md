@@ -1,8 +1,44 @@
-# data_lake — final XAUUSD data from the 2026-12-27 data-lake run
+<div align="center">
 
-Read in this order: **00_reports → 01_price_daily → 02_macro → 03_positioning → 04_events → 05_intraday → 06_features → 07_research → 08_quality**.
+# 📦 XAUUSD Data Lake
 
-Every file keeps its `source` column. Nothing here is spot gold: `GC=F` is the COMEX front-month future, `GLD`/`IAU` are ETFs, the World Bank series is a monthly average. The tick-derived intraday bars (05_intraday) come from a community tick export (Tickmill MT5 via Hugging Face, MIT licence) converted to UTC and cross-checked against an independent M1 feed (0.70 bps median, corr 0.907).
+**Final research data from the 2026-12-27 data-lake run — point-in-time, sourced, validated.**
+
+![Data](https://img.shields.io/badge/price-2003%20%E2%86%92%202026-gold)
+![Intraday](https://img.shields.io/badge/intraday-Jun%20%E2%86%92%20Nov%202025-blue)
+![Rows](https://img.shields.io/badge/rows-~460k%20%2B%20176k%20bars-informational)
+![Checks](https://img.shields.io/badge/look--ahead%20violations-0-brightgreen)
+
+</div>
+
+---
+
+## 🧭 Reading order
+
+```
+00_reports → 01_price_daily → 02_macro → 03_positioning → 04_events → 05_intraday → 06_features → 07_research → 08_quality
+```
+
+| step | what you learn |
+|---|---|
+| **00_reports** | start with `FINAL_REPORT.md` (task-by-task verdicts), then `QUALITY.md`, `INTRADAY_QUALITY.md`, `LOOKAHEAD.md`, `EVENT_STUDY.md` |
+| **01_price_daily** | what gold did — 11 symbols, daily/weekly/monthly, plus 1960→2026 monthly gold |
+| **02_macro** | the drivers — yields, dollar, inflation, payrolls … with `available_at_utc` |
+| **03_positioning** | what traders held — CFTC COT with real publication time |
+| **04_events** | when the data landed — official release calendar and actual values |
+| **05_intraday** | what happened minute by minute — tick-derived bid/ask bars |
+| **06_features** | ready-made point-in-time features + event studies |
+| **07_research** | 205 screened papers, 373 repos, learning index |
+| **08_quality** | the validation numbers as JSON |
+
+> Every file keeps its `source` column. Nothing here is spot gold: `GC=F` is the COMEX front-month future,
+> `GLD`/`IAU` are ETFs, the World Bank series is a monthly average. The intraday bars come from a community tick
+> export (Tickmill MT5 via Hugging Face, MIT) converted to UTC and cross-checked against an independent M1 feed
+> (0.70 bps median, return correlation 0.907).
+
+---
+
+## 📋 File index
 
 | order | folder | file | rows | date range | what it is |
 |---|---|---|---|---|---|
@@ -33,20 +69,28 @@ Every file keeps its `source` column. Nothing here is spot gold: `GC=F` is the C
 | 07 | 07_research/ | learning_resources.csv | 20 |  | 20 learning links (index only) |
 | 08 | 08_quality/ | *.json |  |  | machine-readable validation results |
 
-## How to read the data
+
+---
+
+## ⚡ Quick start
 
 ```python
 import pandas as pd
-fd = pd.read_csv('data_lake/06_features/features_daily.csv')
-m1 = pd.read_csv('data_lake/05_intraday/xau_bars_1m_2025-06_to_2025-11.csv.gz')
-ev = pd.read_csv('data_lake/04_events/events_calendar.csv')
+
+fd  = pd.read_csv('data_lake/06_features/features_daily.csv')                     # GC=F daily + PIT macro
+m1  = pd.read_csv('data_lake/05_intraday/xau_bars_1m_2025-06_to_2025-11.csv.gz')  # bid/ask 1m bars
+ev  = pd.read_csv('data_lake/04_events/events_calendar.csv')                     # releases + actuals
+cot = pd.read_csv('data_lake/03_positioning/cftc_cot_legacy_futures_only.csv')   # positioning
 ```
 
-## Rules that matter for a backtest
+## ✅ Rules that matter for a backtest
 
-- **Point-in-time**: join macro data through `06_features/available_at.csv` (`available_at_utc <= bar time`), never on `period_date`. `features_daily` already does this (cutoff D 00:00 UTC; 144,432 automated cell checks, 0 violations — see 00_reports/LOOKAHEAD.md).
-- **COT**: use `published_at_utc` (real CFTC publication time), not `report_date` (as-of Tuesday/Monday).
-- **Event times**: `04_events/release_calendar.csv` gives the official date/time in UTC (BLS 08:30 ET, FOMC 14:00 ET) — use it for event-window studies.
-- **Costs**: the 05_intraday bars carry the real quoted spread (`spread_mean`, `spread_max`, USD); the repo's own 1.5-pip assumption is a modelling choice, the data can measure it.
-- **Not included here**: the 28.97M tick table and the 5.89M-row 2009–2026 M1 broker file (too large for git) — they stay in the full lake archive.
-
+- **Point-in-time** — join macro data through `06_features/available_at.csv` (`available_at_utc <= bar time`),
+  never on `period_date`. `features_daily` already does this (cutoff D 00:00 UTC; 144,432 automated cell checks,
+  0 violations — see `00_reports/LOOKAHEAD.md`).
+- **COT** — use `published_at_utc` (real CFTC publication time), not `report_date` (as-of Monday/Tuesday).
+- **Event times** — `04_events/release_calendar.csv` gives the official date/time in UTC (BLS 08:30 ET,
+  FOMC 14:00 ET).
+- **Costs** — the `05_intraday` bars carry the real quoted spread (`spread_mean`, `spread_max`, USD).
+- **Not included here** — the 28.97M-row tick table and the 5.89M-row 2009–2026 broker M1 file (too large for
+  git); they stay in the full lake archive.
