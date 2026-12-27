@@ -1,0 +1,127 @@
+[
+ {
+  "dataset": "yahoo_bars",
+  "check": true,
+  "detail": "81955 rows"
+ },
+ {
+  "dataset": "yahoo_bars",
+  "check": true,
+  "detail": "11 symbols, 3 timeframes"
+ },
+ {
+  "dataset": "yahoo_bars",
+  "check": true,
+  "detail": "duplicate (symbol,timeframe,ts): 0"
+ },
+ {
+  "dataset": "yahoo_bars",
+  "check": false,
+  "detail": "high<low rows: 1; null-OHLC rows (dropped in clean): 0; non-positive closes: 1 rows (e.g. [('CL=F', '2020-04-20')]); the DX-Y.NYB ones are weekend placeholder bars; CL=F 2020-04-20 is the real negative WTI settlement day"
+ },
+ {
+  "dataset": "yahoo_bars",
+  "check": true,
+  "detail": "symbols: CL=F=7520, DX-Y.NYB=7582, EURUSD=X=7467, GC=F=7517, GLD=6974, IAU=6915, JPY=X=7765, SI=F=7517, ^GSPC=7567, ^TNX=7561, ^VIX=7570"
+ },
+ {
+  "dataset": "yahoo_bars",
+  "check": true,
+  "detail": "non-monotonic rows: 0"
+ },
+ {
+  "dataset": "yahoo_bars",
+  "check": true,
+  "detail": "weekday gaps (holidays included, flagged not deleted): CL=F=235, DX-Y.NYB=215, EURUSD=X=731, GC=F=238, GLD=214, IAU=210, JPY=X=761, SI=F=238, ^GSPC=230, ^TNX=236, ^VIX=227"
+ },
+ {
+  "dataset": "yahoo_bars",
+  "check": true,
+  "detail": "GC=F daily-return spikes |robust z|>8: 6 (flagged only)"
+ },
+ {
+  "dataset": "fred_series",
+  "check": true,
+  "detail": "23 series, duplicate (series,date): 0"
+ },
+ {
+  "dataset": "bls_series",
+  "check": false,
+  "detail": "1971 rows, non-null 1967, 7 series, 2003-01-01..2026-11-01"
+ },
+ {
+  "dataset": "cftc_cot",
+  "check": true,
+  "detail": "duplicate (dataset,report_date): 0"
+ },
+ {
+  "dataset": "cftc_cot",
+  "check": false,
+  "detail": "legacy: long+short+spread > open interest: 2 rows"
+ },
+ {
+  "dataset": "fomc_meetings",
+  "check": true,
+  "detail": "193 meetings 2003-01-29..2027-11-17, dupes 0"
+ },
+ {
+  "dataset": "pink_sheet_monthly",
+  "check": true,
+  "detail": "803 months, gold non-null 803, 1960-01-01..2026-11-01"
+ },
+ {
+  "dataset": "ff_calendar",
+  "check": true,
+  "detail": "37 events (current week only)"
+ },
+ {
+  "dataset": "features_daily",
+  "check": true,
+  "detail": "6018 rows 2003-01-02..2026-12-24"
+ },
+ {
+  "dataset": "event_study_fomc",
+  "check": true,
+  "detail": "185 FOMC events; mean |return| on decision day 0.6248%, median 0.4463%"
+ },
+ {
+  "dataset": "cross_source",
+  "check": true,
+  "detail": "Pink Sheet monthly gold vs monthly AVERAGE of daily GC=F closes: n=287 months; mean abs %diff 0.22%, median 0.13%, max 1.59%; monthly RETURN correlation 0.9955, mean abs return gap 0.26 pp (n=287)"
+ },
+ {
+  "dataset": "release_calendar",
+  "check": true,
+  "detail": "870 rows 2003-01-29..2027-11-17 (cpi 225)"
+ },
+ {
+  "dataset": "available_at",
+  "check": true,
+  "detail": "87133 rows, 30 series, null available_at: 0"
+ },
+ {
+  "dataset": "events_calendar",
+  "check": true,
+  "detail": "1997 rows, actual 1800, consensus 0 (consensus is NULL until the user supplies it)"
+ },
+ {
+  "dataset": "event_study_intraday",
+  "check": true,
+  "detail": "19 events, 4 event types"
+ },
+ {
+  "dataset": "xau_bars_1m",
+  "check": true,
+  "detail": "176713 1m bars over 129 days"
+ },
+ {
+  "dataset": "xau_ticks",
+  "check": true,
+  "detail": "28971705 ticks over 129 days"
+ },
+ {
+  "dataset": "timezone_proof",
+  "check": true,
+  "detail": "RUN in scripts/validate_intraday.py on the tick-derived 1m bars: 13 of 19 releases peak within +/-1 min of the release minute, summer and winter (reports/INTRADAY_QUALITY.md)"
+ }
+]

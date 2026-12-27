@@ -11,3 +11,8 @@ results.json
 audit.json
 *.png
 *.pyc
+
+# keep the final data lake (CSV data is re-included on purpose)
+!data_lake/
+!data_lake/**/*.csv
+!data_lake/**/*.csv.gz

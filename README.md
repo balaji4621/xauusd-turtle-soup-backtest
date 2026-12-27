@@ -137,3 +137,31 @@ The backtesting parameters can be customized directly inside `pnl_backtest.py` o
 ### Recommended Settings for XAUUSD:
 - **Daily / 4-Hour Timeframe**: Use `rr_ratio = 3.0` with `spread_points = 15` for optimal risk-adjusted returns.
 - **1-Hour Timeframe**: Increase minimum FVG gap height to filter out noise caused by intraday volatility.
+
+---
+
+## 📦 Final Data Lake (2026-12-27)
+
+The [`data_lake/`](data_lake/) folder holds the final XAUUSD research data from the 2026-12-27 data-lake run,
+in reading order:
+
+`00_reports → 01_price_daily → 02_macro → 03_positioning → 04_events → 05_intraday → 06_features → 07_research → 08_quality`
+
+| folder | what is inside |
+|---|---|
+| `data_lake/00_reports/` | FINAL_REPORT, QUALITY, INTRADAY_QUALITY, LOOKAHEAD, EVENT_STUDY, SOURCES, GAPS, NEEDS_HUMAN, DATA_DICTIONARY … |
+| `data_lake/01_price_daily/` | Yahoo daily/weekly/monthly bars for 11 symbols (2003→2026) + World Bank monthly gold 1960→2026 |
+| `data_lake/02_macro/` | 23 FRED series and 7 BLS series with `available_at_utc` (point-in-time) |
+| `data_lake/03_positioning/` | CFTC gold COT (1986→2026) with the real `published_at_utc` |
+| `data_lake/04_events/` | official release calendar (dates + times, UTC) and events calendar with actual values |
+| `data_lake/05_intraday/` | tick-derived 1m/5m/15m/1h/4h bars, bid + ask, spread, UTC (Jun–Nov 2025) |
+| `data_lake/06_features/` | `features_daily` (point-in-time), `available_at`, event studies |
+| `data_lake/07_research/` | 205 screened arXiv papers, 373 repos, learning index |
+| `data_lake/08_quality/` | machine-readable validation results |
+
+**Index with row counts, date ranges and sources: [`data_lake/README.md`](data_lake/README.md).**
+
+Three rules when you use it in a backtest:
+- **Point-in-time**: join macro data through `data_lake/06_features/available_at.csv` (`available_at_utc <= bar time`), never on `period_date`.
+- **COT**: use `published_at_utc`, not `report_date`.
+- **Labels**: `GC=F` is the COMEX front-month future, `GLD`/`IAU` are ETFs, Pink Sheet is a monthly average — none of it is spot gold.

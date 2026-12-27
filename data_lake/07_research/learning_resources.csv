@@ -1,0 +1,21 @@
+resource,url,type,access_status,licence
+MIT OCW 18.642 Topics in Mathematics with Applications in Finance,https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2013/,course,blocked_egress,free CC BY-NC-SA
+MIT OCW 15.401 Finance Theory I,https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/,course,blocked_egress,free CC BY-NC-SA
+MIT OCW 14.384 Time Series Analysis,https://ocw.mit.edu/courses/14-384-time-series-analysis-fall-2013/,course,blocked_egress,free CC BY-NC-SA
+QuantStart — backtesting and algorithmic trading articles,https://www.quantstart.com/articles/,articles,blocked_egress,free
+Quantocracy — quant blog aggregator,https://quantocracy.com/,aggregator,blocked_egress,free
+Quant Memo,https://quantmemo.com/,blog,unverified,free
+Concretum Group,https://concretumgroup.com/,blog,unverified,free
+Quantt,https://www.quantt.co.uk/,practice,blocked_egress,free
+Zetamac (mental arithmetic),https://arithmetic.zetamac.com/,practice,blocked_egress,free
+Brainstellar (puzzles),https://brainstellar.com/,practice,blocked_egress,free
+PuzzledQuant,https://www.puzzledquant.com/,practice,blocked_egress,free
+Jane Street — puzzles and guides,https://www.janestreet.com/puzzles/,practice,blocked_egress,free
+arXiv q-fin — new gold papers feed,https://arxiv.org/list/q-fin.RM/recent,papers,collected,arXiv licence
+World Gold Council Goldhub research,https://www.gold.org/goldhub/research,research,blocked_egress,free with registration
+CFTC Commitments of Traders explainer,https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm,reference,blocked_egress,public domain
+FRED — Federal Reserve Economic Data,https://fred.stlouisfed.org/,data,collected,public data
+BLS — CPI / Employment Situation release schedule,https://www.bls.gov/schedule/news_release/,calendar,blocked_egress,public domain
+Federal Reserve FOMC calendar,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,calendar,collected,public domain
+Investopedia — gold trading basics,https://www.investopedia.com/articles/forex/08/gold-trading.asp,reference,blocked_egress,free
+BabyPips — gold and risk sentiment,https://www.babypips.com/,reference,blocked_egress,free

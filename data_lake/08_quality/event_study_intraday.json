@@ -1,0 +1,45 @@
+{
+ "events": 19,
+ "by_event": {
+  "cpi": {
+   "n": 5,
+   "mean_abs_1m": 0.34785404911614304,
+   "mean_abs_15m": 0.34058667327243164,
+   "mean_range_60m": 0.8659207640070665,
+   "mean_spread_ratio": 7.757085714285713,
+   "reversed_15m": 0,
+   "reversed_60m": 1
+  },
+  "empsit": {
+   "n": 5,
+   "mean_abs_1m": 0.3644567809949839,
+   "mean_abs_15m": 0.6422103555160819,
+   "mean_range_60m": 0.9935619008524222,
+   "mean_spread_ratio": 8.348297619047617,
+   "reversed_15m": 0,
+   "reversed_60m": 0
+  },
+  "fomc": {
+   "n": 4,
+   "mean_abs_1m": 0.12735528090412895,
+   "mean_abs_15m": 0.15023272475714056,
+   "mean_range_60m": 1.157886908639974,
+   "mean_spread_ratio": 5.574955357142857,
+   "reversed_15m": 2,
+   "reversed_60m": 2
+  },
+  "ppi": {
+   "n": 5,
+   "mean_abs_1m": 0.08460307354729579,
+   "mean_abs_15m": 0.06447515551455174,
+   "mean_range_60m": 0.3998257202775113,
+   "mean_spread_ratio": 4.0003385295486265,
+   "reversed_15m": 2,
+   "reversed_60m": 3
+  }
+ },
+ "release_minute_abs_ret_pct": 0.2251996519219111,
+ "baseline_abs_ret_pct": 0.020443515890430447,
+ "ratio": 11.015700681276963,
+ "n_ev_minutes": 19
+}

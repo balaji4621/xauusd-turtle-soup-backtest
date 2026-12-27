@@ -1,0 +1,14 @@
+{
+ "feature_rows": 6018,
+ "feature_date_range": [
+  "2003-01-02",
+  "2026-12-24"
+ ],
+ "macro_columns_tested": 24,
+ "cell_checks": 144432,
+ "violations": 0,
+ "mismatches_vs_rederived": 0,
+ "rows_changed_vs_phase1": 6017,
+ "rows_common_with_phase1": 6018,
+ "examples": []
+}
